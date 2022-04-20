@@ -88,6 +88,9 @@ sensapi
     `WSA_FLAG_NO_HANDLE_INHERIT` nor `SetHandleInformation` are supported.
   - On 9X/ME, socket handles are [non-inheritable by
       default](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/150523#MORE_INFORMATION).
+- `SockAddr` resolution is limited to IPv4 on systems older than Windows XP/Server 2003. If you have
+  installed the "IPv6 Technology Preview for Windows 2000", it should also be supported
+  (`wship6.dll`).
 
 ### Synchronization
 
