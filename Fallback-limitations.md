@@ -39,9 +39,9 @@ sensapi
   this toolset raises the minimum supported Windows version to Windows 98 (unclear about the minimum
   NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call).
 
-### Standard library
+## Standard library
 
-## File handling
+### File handling
 
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
   Vista/Server 2008. Systems that don't support this function also don't support symlinks, so a
@@ -69,7 +69,7 @@ sensapi
   `try_exists`, and `remove_dir_all` have various fallback implementations, working around the
   limitation of not being able to open folders as files.
 
-## Processes/Environment
+### Processes/Environment
 
 - TLS: The number of TLS indices is limited:
   - Windows 2000 and newer: 1088 indices per process
@@ -81,7 +81,7 @@ sensapi
 - `FreeEnvironmentStringsW` doesn't exist on NT 3.1, so `env::vars` and `env::vars_os` leak the
   OS-allocated buffers.
 
-## Networking
+### Networking
 
 - As WinSock 2 is not supported on NT 3.51 and below, networking is entirely unsupported on those systems.
   - Socket handles would be inherited on NT versions before 3.51, as neither
@@ -89,7 +89,7 @@ sensapi
   - On 9X/ME, socket handles are [non-inheritable by
       default](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/150523#MORE_INFORMATION).
 
-## Synchronization
+### Synchronization
 
 - `std::thread::park` is currently unsupported on systems before Windows XP/Server 2003.
   - A fallback to the generic parker should be possible.
@@ -112,7 +112,7 @@ sensapi
   - Limitation: fallback impl does not actually allow mutliple readers at the same time, so there is
     no performance benefit over a Mutex
 
-## Other
+### Other
 
 - `hash_map::RandomState` initialization: If both `BCryptGenRandom` and
   `RtlGenRandom`/`SystemFunction036` (>= XP/Server 2003) are not available, the two seed `u64`s are
