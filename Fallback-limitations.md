@@ -2,6 +2,45 @@ A lot of APIs have limitations on older systems - refer to old MSDN Libraries (e
 the last one to have full information about 9x/ME compatibility and proper system requirements per
 API) and various old KB articles for more information.
 
+## Compiling, Linking, Runtime
+
+In order to support linking the [Microsoft Layer for
+Unicode](https://en.wikipedia.org/wiki/Microsoft_Layer_for_Unicode) (also known as
+`unicows.lib/.dll`) correctly, that means before supported/wrapped system libraries, the code that
+emits linker arguments is modified **not** to emit native libraries that are supported by Unicows.
+You'll have to emit those yourself, after `unicows.lib`.
+
+List of skipped libraries:
+
+```plain
+kernel32
+advapi32
+user32
+gdi32
+shell32
+comdlg32
+version
+mpr
+rasapi32
+winmm
+winspool
+vfw32
+secur32
+oleacc
+oledlg
+sensapi
+```
+
+### Panic handling
+
+- Backtraces are currently unavailable. In the future, a limited backtrace implementation based on
+  `dbghelp.dll` and/or `imagehlp.dll` might be possible.
+- Panic unwinding only seems to work with the VC8 (Visual C++ 2005) toolset and newer. Note that
+  this toolset raises the minimum supported Windows version to Windows 98 (unclear about the minimum
+  NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call).
+
+### Standard library
+
 ## File handling
 
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
