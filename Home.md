@@ -38,7 +38,7 @@ Note that panic unwinding needs at least the VC8 (Visual C++ 2005) libraries. If
 
 As Rust follows Unicode Everywhere, a compatible `unicows.lib` has to be linked in order to enable support for `W`ide APIs on these systems. See the [sample application](https://github.com/rust9x/rust9x-sample) on how to do this correctly - the `README.md`, `justfile` and the `.cargo/config.toml` all have information/comments inside!
 
-The last `unicows.lib` version that supports all systems is from "Microsoft Platform SDK February 2003" (download link [on Wikipedia](https://en.wikipedia.org/wiki/Microsoft_Windows_SDK))
+The last `unicows.lib` version that supports officially supports Windows 95 is from "Microsoft Platform SDK February 2003" (download link [on Wikipedia](https://en.wikipedia.org/wiki/Microsoft_Windows_SDK))
 
 ### Building programs for NT-based systems only
 
