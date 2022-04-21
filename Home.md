@@ -10,7 +10,7 @@ Rust9x brings most of the Rust standard library to *all* 32-bit Windows versions
 
 Depending on how far back you'd like to go, there are [[lots of limitations|limitations]] to keep in mind. Have a read!
 
-Please note that this is not stable software at all. Only minimal testing has been done - please feel free to [file issues](https://github.com/rust9x/rust/issues) or PRs if you're crazy enough to test this :)
+Please note that this is not stable software at all. Do not expect all rust crates to work without issues on Windows 95! Only minimal testing has been done - please feel free to [file issues](https://github.com/rust9x/rust/issues) or PRs if you're crazy enough to test this :)
 
 Most of the fallback/workaround implementations were able to be implemented in a "proper" way (i.e. not checking for Windows version, but actual API availability). So far only 9x/ME needed some specific "is this not NT?"-checks to prevent unneeded extra calls that are known to fail anyways.
 
