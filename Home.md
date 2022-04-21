@@ -1,6 +1,6 @@
 <img width="640" alt="winxp" src="https://user-images.githubusercontent.com/5844066/164355665-eef4ba70-0c6d-47c2-b520-e0a89b56742a.svg">
 
-*Blazingly fast! Y2k compliant!*
+*Blazingly fast! Y2k compliant! Works everywhere!*
 
 ***
 
