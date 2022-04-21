@@ -20,7 +20,7 @@ Most of the fallback/workaround implementations were able to be implemented in a
 2. Copy `config.rust9x.toml` to `config.toml`, edit to suit your needs.
 3. `python x.py build` and grab a coffee.
    - If you're changing only the stdlib, you can use `python x.py build -i library/std --stage 1 --keep-stage 0` in future builds to only rebuild the standard library.
-4. (Only once) Link the stage1 toolchain to the name `rust9x`: `rustup toolchain link rust9x D:\your\path\tp\rust9x\rust\build\x86_64-pc-windows-msvc\stage1`
+4. (Only once) Link the stage1 toolchain to the name `rust9x`: `rustup toolchain link rust9x D:\your\path\to\rust9x\rust\build\x86_64-pc-windows-msvc\stage1`
 5. You can now use `cargo +rust9x <command>`/`rustc +rust9x <...>` to use the new toolchain with the new targets:
    - `i586-rust9x-windows-msvc`: target-cpu: `Pentium`
    - `i686-rust9x-windows-msvc`: target-cpu: `Pentium4` (SSE2)
