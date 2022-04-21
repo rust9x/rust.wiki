@@ -1,4 +1,4 @@
-![logo-600](https://user-images.githubusercontent.com/5844066/164312834-fef297bb-8d78-4292-9f3d-c4a49ac21846.png)
+<img width="640" alt="winxp" src="https://user-images.githubusercontent.com/5844066/164355665-eef4ba70-0c6d-47c2-b520-e0a89b56742a.svg">
 
 *Blazingly fast! Y2K compliant!*
 
