@@ -35,7 +35,7 @@ Same thing as 9x/ME, but you can skip the lines regarding `unicows.lib`.
 A dependency-less Rust9x executable has the following minimum requirements:
 
 - Windows 95 or Windows NT 3.1*
-  - \* I've only tested Windwos 95 and up, and NT 3.51 and up, though there should not be any static API dependencies left to prevent earlier NT versions from running. Just make sure to lower the subsystem version to `3.10` (**not `3.1`**) if you'd like to target NT 3.1 or 3.5.
+  - \* I've only tested Windows 95 and up, and NT 3.51 and up, though there should not be any static API dependencies left to prevent earlier NT versions from running. Just make sure to lower the subsystem version to `3.10` (**not `3.1`**) if you'd like to target NT 3.1 or 3.5.
   - Windows 95 needs the "net" packages installed (`mpr.dll`) as the Microsoft Layer for Unicode [requires this](https://web.archive.org/web/20061110213523/http://www.trigeminal.com/usenet/usenet035.asp?00100001).
   - Make sure to link against an MSVC toolset that is compatible with your target system. If you're linking the CRT dynamically, keep in mind that you might have to provide the runtime DLLs as well.
 - If network API is used: Windows 95 with WinSock 2 update or Windows NT 4.0 (Microsoft never released WS2 for 3.51 or earlier)
