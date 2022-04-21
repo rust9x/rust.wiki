@@ -43,6 +43,15 @@ sensapi
 
 ### File handling
 
+#### Windows XP-specific
+
+To increase file API support on Windows XP/Server 2003, include `fileextd.lib` from an
+XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not tested) before
+`kernel32.lib` at link time
+- `SetFileInformationByHandle` and `GetFileInformationByHandleEx` and others are supported when this is linked (untested).
+
+#### General
+
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
   Vista/Server 2008. Systems that don't support this function also don't support symlinks, so a
   fallback to `GetFullPathName` is used. Note that this **changes the documented behavior** of this
@@ -88,6 +97,7 @@ sensapi
     `WSA_FLAG_NO_HANDLE_INHERIT` nor `SetHandleInformation` are supported.
   - On 9X/ME, socket handles are [non-inheritable by
       default](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/150523#MORE_INFORMATION).
+  - In the future, a fallback to WinSock 1.1 might be possible?
 - `SockAddr` resolution is limited to IPv4 on systems older than Windows XP/Server 2003. If you have
   installed the "IPv6 Technology Preview for Windows 2000", it should also be supported
   (`wship6.dll`).
