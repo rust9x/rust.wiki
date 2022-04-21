@@ -12,6 +12,20 @@ Depending on how far back you'd like to go, there are [[lots of limitations|limi
 
 Please note that this is not stable software at all. Only minimal testing has been done - please feel free to [file issues](https://github.com/rust9x/rust/issues) or PRs if you're crazy enough to test this :)
 
+Most of the fallback/workaround implementations were able to be implemented in a "proper" way (i.e. not checking for Windows version, but actual API availability). So far only 9x/ME needed some specific "is this not NT?"-checks to prevent unneeded extra calls that are known to fail anyways.
+
+## Compiling the compiler and standard library
+
+1. Clone this repo, check out the `rust9x` branch.
+2. Copy `config.rust9x.toml` to `config.toml`, edit to suit your needs.
+3. `python x.py build` and grab a coffee.
+   - If you're changing only the stdlib, you can use `python x.py build -i library/std --stage 1 --keep-stage 0` in future builds to only rebuild the standard library.
+4. (Only once) Link the stage1 toolchain to the name `rust9x`: `rustup toolchain link rust9x D:\your\path\tp\rust9x\rust\build\x86_64-pc-windows-msvc\stage1`
+5. You can now use `cargo +rust9x <command>`/`rustc +rust9x <...>` to use the new toolchain with the new targets:
+   - `i586-rust9x-windows-msvc`: target-cpu: `Pentium`
+   - `i686-rust9x-windows-msvc`: target-cpu: `Pentium4` (SSE2)
+6. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments.
+
 ## Requirements
 
 In general, any platform libraries/SDKs that has `.lib` files that are compatible with the modern MSVC toolsets' linkers should be fine.
@@ -20,13 +34,13 @@ Most of the testing happened with the VC7.1 toolset (Visual C++ 2003), as that i
 
 Note that panic unwinding needs at least the VC8 (Visual C++ 2005) libraries. If you know why/find a fix, please submit a PR!
 
-### Compiling for 9x/ME *and* NT-based systems
+### Building programs for 9x/ME *and* NT-based systems
 
 As Rust follows Unicode Everywhere, a compatible `unicows.lib` has to be linked in order to enable support for `W`ide APIs on these systems. See the [sample application](https://github.com/rust9x/rust9x-sample) on how to do this correctly - the `README.md`, `justfile` and the `.cargo/config.toml` all have information/comments inside!
 
 The last `unicows.lib` version that supports all systems is from "Microsoft Platform SDK February 2003" (download link [on Wikipedia](https://en.wikipedia.org/wiki/Microsoft_Windows_SDK))
 
-### Compiling for NT-based systems only
+### Building programs for NT-based systems only
 
 Same thing as 9x/ME, but you can skip the lines regarding `unicows.lib`.
 
@@ -42,3 +56,22 @@ A dependency-less Rust9x executable has the following minimum requirements:
 - For 9x/ME: As Rust follows Unicode Everywhere, the Microsoft Layer for Unicode runtime DLL `unicows.dll` has to be supplied alongside the executable.
 
 While the executable and Rust standard library mostly work fine, there are some APIs are not available on older Windows versions - see the [[Limitations|limitations]] page for all the details.
+
+## rust9x-sample in action
+
+All these run *the same* binary (except NT3.51). The non-network binary runs on all of them, of course.
+
+### Windows NT Workstation 3.51 (VM, with `network` feature disabled as there is no WinSock2 available)
+
+[<img width="640" alt="win351" src="https://user-images.githubusercontent.com/5844066/164351469-86433cda-6fc0-4e7b-b75e-b42cd727935d.png">](https://user-images.githubusercontent.com/5844066/164351469-86433cda-6fc0-4e7b-b75e-b42cd727935d.png)
+
+### Windows 95 B (real hardware, my Pentium MMX 233MHz machine <3)
+
+[<img width="640" alt="win95" src="https://user-images.githubusercontent.com/5844066/164351479-ac7bf75d-d6fe-4897-8be0-bab726c24906.png">](https://user-images.githubusercontent.com/5844066/164351479-ac7bf75d-d6fe-4897-8be0-bab726c24906.png)
+
+### Windows XP SP3 (real hardware)
+
+[<img width="640" alt="winxp" src="https://user-images.githubusercontent.com/5844066/164351581-61f0cea0-ba94-49f6-b5eb-1f07412659b2.PNG">](https://user-images.githubusercontent.com/5844066/164351581-61f0cea0-ba94-49f6-b5eb-1f07412659b2.PNG)
+
+### Windows 11 Pro Insider (real hardware)
+[<img width="640" alt="win11" src="https://user-images.githubusercontent.com/5844066/164351670-3d13e58c-fde6-40e8-b5fb-22a6aabb9f86.png">](https://user-images.githubusercontent.com/5844066/164351670-3d13e58c-fde6-40e8-b5fb-22a6aabb9f86.png)
