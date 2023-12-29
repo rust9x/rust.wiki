@@ -33,11 +33,17 @@ sensapi
 
 ### Panic handling
 
-- Backtraces are currently unavailable. In the future, a limited backtrace implementation based on
-  `dbghelp.dll` and/or `imagehlp.dll` might be possible.
-- Panic unwinding only seems to work with the VC8 (Visual C++ 2005) toolset and newer. Note that
+- Panic unwinding only works when linking against the VC8 (Visual C++ 2005) toolset or newer. Note that
   this toolset raises the minimum supported Windows version to Windows 98 (unclear about the minimum
-  NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call).
+  NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call). For pre-98 support,
+  build with `panic = "abort"`.
+- Backtraces are available. Backtrace support needs `dbghelp.dll`. On pre-XP systems you have to provide it yourself.
+  A missing `dbghelp.dll` just silently disables backtraces. An old/unsupported one might crash, though.
+  - "Best"/most compatible version so far seems to be `6.5.3.7` (part of an updated VS2005 installation, in the path ``).
+  - The [Debugging Tools for Windows 6.5](https://web.archive.org/web/20130416014739/https://msdl.microsoft.com/download/symbols/debuggers/dbg_x86_6.5.3.8.exe)
+    also ship that version.
+  - Basic support for Windows XP's built-in dbghelp.dll `5.1.2600.x` was added as well, removing the need to ship it for Windows XP.
+    - There _are_ slight differences in how some of the symbols are displayed, so using a newer version is still recommended.
 
 ## Standard library
 
@@ -47,8 +53,9 @@ sensapi
 
 To increase file API support on Windows XP/Server 2003, include `fileextd.lib` from an
 XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not tested) before
-`kernel32.lib` at link time
-- `SetFileInformationByHandle` and `GetFileInformationByHandleEx` and others are supported when this is linked (untested).
+`kernel32.lib` at link time.
+
+- `SetFileInformationByHandle` and `GetFileInformationByHandleEx` and others should be supported when this is linked (untested).
 
 #### General
 
@@ -84,11 +91,13 @@ XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not t
   - Windows 2000 and newer: 1088 indices per process
   - Windows Me/98: 80 indices per process
   - Windows NT and Windows 95: 64 indices per process
+- TLS destructors have been tested successfully on XP+, but currently don't run on 9x/ME. Older NT-based versions have not been tested.
 - If `CompareStringOrdinal` is not available (before Vista/Server 2008) the impl falls back to old
   env arg behavior
   - See https://github.com/rust-lang/rust/pull/85270 and https://github.com/rust-lang/rust/pull/87863
 - `FreeEnvironmentStringsW` doesn't exist on NT 3.1, so `env::vars` and `env::vars_os` leak the
   OS-allocated buffers.
+- Adding raw attributes to `Command`s
 
 ### Networking
 
@@ -97,21 +106,17 @@ XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not t
     `WSA_FLAG_NO_HANDLE_INHERIT` nor `SetHandleInformation` are supported.
   - On 9X/ME, socket handles are [non-inheritable by
       default](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/150523#MORE_INFORMATION).
-  - In the future, a fallback to WinSock 1.1 might be possible?
 - `SockAddr` resolution is limited to IPv4 on systems older than Windows XP/Server 2003. If you have
   installed the "IPv6 Technology Preview for Windows 2000", it should also be supported
   (`wship6.dll`).
 
 ### Synchronization
 
-- `std::thread::park` is currently unsupported on systems before Windows XP/Server 2003.
-  - A fallback to the generic parker should be possible.
+- The generic thread parker (nowadays removed in upstream) replaces the windows-specific one (which is XP+).
 
 `Mutex`, `CondVar` and `RwLock` have fallback implementations for every windows version.
 
 - `Mutex`: SRW locks (Win 7+), critical sections (NT4+), CreateMutex (all)
-  - As the stdlib-internal `StaticMutex` type doesn't need `try_lock`, it uses the critical section
-    fallback on all Windows versions that don't support SRW locks (same with `StaticRWLock`).
 - `CondVar`: CondVarSRW (Win 7+), CreateEvent (all)
   - Limitation: the `CreateEvent`-based fallback implementation always wakes up all waiting threads.
   - **SAFETY LIMITATION**: The `CreateEvent`-based fallback implementation uses `PulseEvent`, which
