@@ -17,7 +17,7 @@ Most of the fallback/workaround implementations were able to be implemented in a
 ## Compiling the compiler and standard library
 
 1. Clone this repo, check out the `rust9x` branch.
-2. Copy `config.rust9x.toml` to `config.toml`, edit to suit your needs.
+2. Copy `config.rust9x.toml` to `config.toml`, edit to suit your needs. Or, if you just want to build it, pass `--config config.rust9x.toml` to the `x.py` calls below
 3. `python x.py build` and grab a coffee.
    - If you're changing only the stdlib, you can use `python x.py build -i library/std --stage 1 --keep-stage 0` in future builds to only rebuild the standard library.
 4. (Only once) Link the built toolchain to the name `rust9x`, e.g. for a stage 1 build: `rustup toolchain link rust9x D:\your\path\to\rust9x\rust\build\x86_64-pc-windows-msvc\stage1`
