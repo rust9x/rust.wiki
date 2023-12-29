@@ -32,7 +32,7 @@ In general, any platform libraries/SDKs that has `.lib` files that are compatibl
 
 Most of the testing happened with the VC7.1 toolset (Visual C++ 2003), as that is the last version to officially support Windows 95. Way earlier in the project I've tested VC6 (Visual C++ 6.0 SP6), which also worked somewhat fine after adding `unicows.lib` from a later toolset/platform SDK.
 
-Note that panic unwinding needs at least the VC8 (Visual C++ 2005) libraries. If you know why or find a fix, please submit a PR!
+Note that **panic unwinding needs at least the VC8** (Visual C++ 2005) libraries. If you know why or find a fix, please submit a PR!
 
 ### Building programs for 9x/ME *and* NT-based systems
 
