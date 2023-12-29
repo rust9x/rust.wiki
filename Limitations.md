@@ -97,7 +97,7 @@ XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not t
   - See https://github.com/rust-lang/rust/pull/85270 and https://github.com/rust-lang/rust/pull/87863
 - `FreeEnvironmentStringsW` doesn't exist on NT 3.1, so `env::vars` and `env::vars_os` leak the
   OS-allocated buffers.
-- Adding raw attributes to `Command`s
+- Adding raw attributes to `Command`s causes spawning them to fail on systems that don't support them.
 
 ### Networking
 
