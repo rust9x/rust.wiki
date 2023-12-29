@@ -8,7 +8,7 @@ Rust9x brings most of the Rust standard library to *all* 32-bit Windows versions
 
 [Sample application](https://github.com/rust9x/rust9x-sample) and its [binaries](https://github.com/rust9x/rust9x-sample/releases)
 
-Depending on how far back you'd like to go, there are [[lots of limitations|limitations]] to keep in mind. Please have a read!
+Depending on how far back you'd like to go, there are [[**lots of limitations**|limitations]] to keep in mind. Please have a read!
 
 Please note that this is not stable software at all. Do not expect all rust crates to work without issues on Windows 95! Only minimal testing has been done - please feel free to [file issues](https://github.com/rust9x/rust/issues) or PRs if you're crazy enough to test this :)
 
