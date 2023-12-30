@@ -16,7 +16,9 @@ Most of the fallback/workaround implementations were able to be implemented in a
 
 ## Installation
 
-1. Download the release 7z file you want from
+1. Download the release 7z file you want from the Releases section.
+2. Unpack it to a folder and run `rustup toolchain link rust9x path\to\the\foler`
+3. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments, and how it uses a justfile to some of the extra work.
 
 ## Compiling Rust9x yourself
 
