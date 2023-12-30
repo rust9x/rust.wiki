@@ -14,7 +14,11 @@ Please note that this is not stable software at all. Do not expect all rust crat
 
 Most of the fallback/workaround implementations were able to be implemented in a "proper" way (i.e. not checking for Windows version, but actual API availability). So far only 9x/ME needed some specific "is this not NT?"-checks to prevent unneeded extra calls that are known to fail anyways.
 
-## Compiling the compiler and standard library
+## Installation
+
+1. Download the release 7z file you want from
+
+## Compiling Rust9x yourself
 
 1. Clone this repo, check out the `rust9x` branch.
 2. Copy `config.rust9x.toml` to `config.toml`, edit to suit your needs. Or, if you just want to build it, pass `--config config.rust9x.toml` to the `x.py` calls below
@@ -25,7 +29,9 @@ Most of the fallback/workaround implementations were able to be implemented in a
    - `i586-rust9x-windows-msvc`: default target-cpu: `pentium`
    - `i686-rust9x-windows-msvc`: default target-cpu: `pentium4` (SSE2)
    - `x86_64-rust9x-windows-msvc`: should work for x64 builds of Windows XP and up (untested)
-6. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments.
+   - Alternatively you can `rustup override set rust9x` in your workspace folder.
+     You might need to build the other tooling (rust-analyzer, rustdoc, clippy, ...) or set up your workflow to instead use another toolchain's tools, e.g. in the VSCode config for the rust-analyzer extension.
+6. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments, and how it uses a justfile to some of the extra work.
 
 ## Requirements
 
