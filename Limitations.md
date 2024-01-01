@@ -31,6 +31,20 @@ oledlg
 sensapi
 ```
 
+### Unicode support
+
+#### Windows NT-based systems
+
+Please note that while all NT-based Windows versions support Unicode, the `cmd.exe` of older Windows versions has a lot of limitations.
+It mostly behaves like the [Legacy Console mode](https://learn.microsoft.com/en-us/windows/console/legacymode) in modern Windows versions.
+
+As far as I can tell it does not support font fallback for international scripts (e.g. chinese characters), so you'll still have to select an appropriate font and/or non-unicode codepage
+to display characters correctly.
+
+#### Windows 9x/ME
+
+Even with unicows.dll/lib linked correctly, characters outside of the current codepage are replaced by '?'.
+
 ### Panic handling
 
 - Panic unwinding only works when linking against the VC8 (Visual C++ 2005) toolset or newer. Note that
