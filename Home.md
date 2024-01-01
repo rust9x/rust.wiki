@@ -16,7 +16,7 @@ Most of the fallback/workaround implementations were able to be implemented in a
 
 ## Installation
 
-Please note that the compiler is compiled for regular `x86_64-pc-windows-msvc`, so it still has roughly the same requirements as a regular rust install.
+Please note that the compiler is compiled for regular `x86_64-pc-windows-msvc`, so it still has roughly the same requirements as a regular rust install. It is a cross-compiler for rust9x only.
 
 1. Download the release 7z file you want from the [Releases](https://github.com/rust9x/rust/releases) section.
 2. Unpack it to a folder and run `rustup toolchain link rust9x path\to\the\foler`
