@@ -10,6 +10,8 @@ Unicode](https://en.wikipedia.org/wiki/Microsoft_Layer_for_Unicode) (also known 
 emits linker arguments is modified **not** to emit native libraries that are supported by Unicows.
 You'll have to emit those yourself, after `unicows.lib`.
 
+Note that `raw-dylib`-linked imports [cannot be overridden](https://github.com/rust9x/rust/issues/15) this way at the moment.
+
 List of skipped libraries:
 
 ```plain
@@ -39,7 +41,7 @@ Please note that while all NT-based Windows versions support Unicode, the `cmd.e
 It mostly behaves like the [Legacy Console mode](https://learn.microsoft.com/en-us/windows/console/legacymode) in modern Windows versions.
 
 As far as I can tell it does not support font fallback for international scripts (e.g. chinese characters), so you'll still have to select an appropriate font and/or non-unicode codepage
-to display characters correctly.
+to display characters correctly. This is unrelated to rust9x and a legacy console limitation.
 
 #### Windows 9x/ME
 
@@ -150,3 +152,15 @@ XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not t
   `RtlGenRandom`/`SystemFunction036` (>= XP/Server 2003) are not available, the two seed `u64`s are
   filled with data from `GetTickCount`, `GetSystemTimeAsFileTime` and `GetCurrentThreadId`. This is
   *not* random data!
+
+## Other crates
+
+### windows-rs, windows-sys
+
+Check out the fork and different branches of the `windows-rs` repo here: https://github.com/rust9x/windows-rs/branches
+
+Depending on if you need 9x/Me support or not there are different branches:
+
+- `-9xme`: Does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
+  This allows you to link `unicows.lib` before any other libraries, but means that you have to specify all required libraries via `link-args` yourself.
+- `-nt`: Use this if you don't need 9x/Me support - should work just like the upstream windows crates.
