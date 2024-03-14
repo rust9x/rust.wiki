@@ -157,9 +157,9 @@ XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not t
 
 ### windows-rs, windows-sys
 
+If you don't need `unicows` support, the official release of windows-rs 0.53.0 or higher should work.
+
 Check out the fork and different branches of the `windows-rs` repo here: https://github.com/rust9x/windows-rs/branches
 
-For9x/Me support you'll need a `-9xme` branch. It does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
+For9x/Me support you *will* need a `-9xme` branch. It does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
 This allows you to link `unicows.lib` before any other libraries, but means that you have to specify all required libraries via `link-args` yourself.
-
-If you don't need `unicows` support, a `-nt` branch should work. In the future, any official release with [this PR](https://github.com/microsoft/windows-rs/pull/2774) should work out of the box.
