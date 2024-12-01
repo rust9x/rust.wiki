@@ -67,11 +67,7 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 #### Windows XP-specific
 
-To increase file API support on Windows XP/Server 2003, include `fileextd.lib` from an
-XP-supporting Windows SDK (most likely somewhere around the Windows 7 SDK, not tested) before
-`kernel32.lib` at link time.
-
-- `SetFileInformationByHandle` and `GetFileInformationByHandleEx` and others should be supported when this is linked (untested).
+- Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in #43.
 
 #### General
 
