@@ -33,11 +33,13 @@ oledlg
 sensapi
 ```
 
+See the rust9x sample project for a possible setup of this.
+
 ### Unicode support
 
 #### Windows NT-based systems
 
-Please note that while all NT-based Windows versions support Unicode, the `cmd.exe` of older Windows versions has a lot of limitations.
+Please note that while all NT-based Windows versions support Unicode, the `cmd.exe` and `conhost.exe` of older Windows versions have a lot of limitations.
 It mostly behaves like the [Legacy Console mode](https://learn.microsoft.com/en-us/windows/console/legacymode) in modern Windows versions.
 
 As far as I can tell it does not support font fallback for international scripts (e.g. chinese characters), so you'll still have to select an appropriate font and/or non-unicode codepage
@@ -51,11 +53,11 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 - Panic unwinding only works when linking against the VC8 (Visual C++ 2005) toolset or newer. Note that
   this toolset raises the minimum supported Windows version to Windows 98 (unclear about the minimum
-  NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call). For pre-98 support,
-  build with `panic = "abort"`.
+  NT version, but NT 4.0 at the very least, because of the `IsDebuggerPresent` call).
+  For pre-98 support you have to build with `panic = "abort"`.
 - Backtraces are available. Backtrace support needs `dbghelp.dll`. On pre-XP systems you have to provide it yourself.
   A missing `dbghelp.dll` just silently disables backtraces. An old/unsupported one might crash, though.
-  - "Best"/most compatible version so far seems to be `6.5.3.7` (part of an updated VS2005 installation, in the path ``).
+  - "Best"/most compatible version so far seems to be `6.5.3.7` (part of an updated VS2005 installation, in the path `Common7\IDE\dbghelp.dll`).
   - The [Debugging Tools for Windows 6.5](https://web.archive.org/web/20130416014739/https://msdl.microsoft.com/download/symbols/debuggers/dbg_x86_6.5.3.8.exe)
     also ship that version.
   - Basic support for Windows XP's built-in dbghelp.dll `5.1.2600.x` was added as well, removing the need to ship it for Windows XP.
@@ -65,11 +67,9 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 ### File handling
 
-#### Windows XP-specific
-
-- Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in #43.
-
 #### General
+
+For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in [#43](https://github.com/rust9x/rust/issues/43) and might be added at a later time.
 
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
   Vista/Server 2008. Systems that don't support this function also don't support symlinks, so a
@@ -78,13 +78,11 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 - `std::fs::soft_link` uses `CreateSymbolicLinkW` and will `Err` on systems before Vista/Server
   2008.
 - `std::fs::hard_link` uses `CreateHardLinkW` and will `Err` on systems before Windows 2000.
-- `std::fs::File::set_permissions` will `Err` on systems before Vista/Server 2008.
-  - This needs `SetFileInformationByHandle`. See notes on `fileextd.lib` above.
+- `std::fs::File::set_permissions` will currently `Err` on systems before Vista/Server 2008.
   - The easy workaround is to use `std::fs::set_permissions` instead.
 - The recursive directory removal implementation falls back to the old one if the necessary APIs are
   not available (`NtCreateFile`, `GetFileInformationByHandleEx`, `SetFileInformationByHandle`). The
   APIs are available on Vista/Server 2008.
-  - See notes on `fileextd.lib` above to extend the support to Windows XP/Server 2003.
   - **This might cause security issues**, see https://github.com/rust-lang/rust/pull/93112
 - `OpenOptions`:
   - 9x/ME only supports a limited number of access rights. This means that we can't use the special
@@ -109,7 +107,7 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
   - See https://github.com/rust-lang/rust/pull/85270 and https://github.com/rust-lang/rust/pull/87863
 - `FreeEnvironmentStringsW` doesn't exist on NT 3.1, so `env::vars` and `env::vars_os` leak the
   OS-allocated buffers.
-- Adding raw attributes to `Command`s causes spawning them to fail on systems that don't support them.
+- Added raw attributes to `Command`s are skipped on systems that don't support them.
 
 ### Networking
 
@@ -120,17 +118,13 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
       default](https://www.betaarchive.com/wiki/index.php/Microsoft_KB_Archive/150523#MORE_INFORMATION).
 - `SockAddr` resolution is limited to IPv4 on systems older than Windows XP/Server 2003. If you have
   installed the "IPv6 Technology Preview for Windows 2000", it should also be supported
-  (`wship6.dll`).
+  (`wship6.dll`; untested).
 
 ### Synchronization
 
-- The generic thread parker (nowadays removed in upstream) replaces the windows-specific one (which is XP+).
+`Mutex`, `CondVar` and `RwLock`, `Once`, and the threadparker have fallback implementations for every windows version.
 
-`Mutex`, `CondVar` and `RwLock` have fallback implementations for every windows version.
-
-- `Mutex`: SRW locks (Win 7+), critical sections (NT4+), CreateMutex (all)
-- `CondVar`: CondVarSRW (Win 7+), CreateEvent (all)
-  - Limitation: the `CreateEvent`-based fallback implementation always wakes up all waiting threads.
+- `CondVar` Limitation: the `CreateEvent`-based fallback implementation always wakes up all waiting threads.
   - **SAFETY LIMITATION**: The `CreateEvent`-based fallback implementation uses `PulseEvent`, which
     may cause deadlocks. See [Old New
     Thing](https://devblogs.microsoft.com/oldnewthing/20050105-00/?p=36803) and the [MSDN
@@ -138,9 +132,6 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
     information.
     - If anyone can think of how to improve the fallback implementation while still being compatible
       with all mutex fallbacks on their respective systems, please reach out/create an issue!
-- `RwLock`: SRWLocks (Win 7+), Mutex (all; based on mutex impl above)
-  - Limitation: fallback impl does not actually allow mutliple readers at the same time, so there is
-    no performance benefit over a Mutex
 
 ### Other
 
@@ -155,7 +146,7 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 If you don't need `unicows` support, the official release of windows-rs 0.53.0 or higher should work.
 
-Check out the fork and different branches of the `windows-rs` repo here: https://github.com/rust9x/windows-rs/branches
-
 For9x/Me support you *will* need a `-9xme` branch. It does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
 This allows you to link `unicows.lib` before any other libraries, but means that you have to specify all required libraries via `link-args` yourself.
+
+Check out the fork and different branches of the `windows-rs` repo here: https://github.com/rust9x/windows-rs/branches
