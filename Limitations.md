@@ -35,7 +35,7 @@ sensapi
 
 See the rust9x sample project for a possible setup of this.
 
-### Unicode support
+### Console support
 
 #### Windows NT-based systems
 
