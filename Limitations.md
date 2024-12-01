@@ -80,7 +80,7 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 - `std::fs::hard_link` uses `CreateHardLinkW` and will `Err` on systems before Windows 2000.
 - `std::fs::File::set_permissions` will currently `Err` on systems before Vista/Server 2008.
   - The easy workaround is to use `std::fs::set_permissions` instead.
-- The recursive directory removal implementation falls back to the old one if the necessary APIs are
+- The directory removal implementation falls back to the old simple recursive one if the necessary APIs for the modern one are
   not available (`NtCreateFile`, `GetFileInformationByHandleEx`, `SetFileInformationByHandle`). The
   APIs are available on Vista/Server 2008.
   - **This might cause security issues**, see https://github.com/rust-lang/rust/pull/93112
@@ -102,6 +102,8 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
   - Windows Me/98: 80 indices per process
   - Windows NT and Windows 95: 64 indices per process
 - TLS destructors have been tested successfully on XP+, but currently don't run on 9x/ME. Older NT-based versions have not been tested.
+  - Even after the switch to native TLS this seems to be the case :c
+- TLS on Windows 95 RTM: The loader only aligns to 4-byte-boundaries
 - If `CompareStringOrdinal` is not available (before Vista/Server 2008) the impl falls back to old
   env arg behavior
   - See https://github.com/rust-lang/rust/pull/85270 and https://github.com/rust-lang/rust/pull/87863
