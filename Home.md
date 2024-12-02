@@ -35,7 +35,7 @@ Please note that the compiler is compiled for regular `x86_64-pc-windows-msvc`, 
    - `x86_64-rust9x-windows-msvc`: should work for x64 builds of Windows XP and up (untested)
    - Alternatively you can `rustup override set rust9x` in your workspace folder.
      You might need to build the other tooling (rust-analyzer, rustdoc, clippy, ...) or set up your workflow to instead use another toolchain's tools, e.g. in the VSCode config for the rust-analyzer extension.
-6. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments, and how it uses a justfile to some of the extra work.
+6. Have a look at how the [sample application](https://github.com/rust9x/rust9x-sample) configures search paths and linker arguments, and how it uses a justfile to automate some of the extra work.
 
 ## Requirements
 
