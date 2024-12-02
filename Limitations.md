@@ -137,10 +137,8 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 
 ### Other
 
-- `hash_map::RandomState` initialization: If both `BCryptGenRandom` and
-  `RtlGenRandom`/`SystemFunction036` (>= XP/Server 2003) are not available, the two seed `u64`s are
-  filled with data from `GetTickCount`, `GetSystemTimeAsFileTime` and `GetCurrentThreadId`. This is
-  *not* random data!
+- `hash_map::RandomState` initialization: If `RtlGenRandom`/`SystemFunction036` (>= XP/Server 2003) is not available, Rust9x will fall back to `CryptGenRandom`, which is available on NT 4.0 / Windows 95 OSR2 / Windows 95 RTM with IE 3.02 and higher.
+  If that one isn't available, a pretty simple PRNG (`xoroshiro64**`) is used instead, seeded with a stack address and `GetTickCount`.
 
 ## Other crates
 
@@ -148,7 +146,7 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 
 If you don't need `unicows` support, the official release of windows-rs 0.53.0 or higher should work.
 
-For9x/Me support you *will* need a `-9xme` branch. It does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
+For 9x/Me support you *will* need a `-9xme` branch. It does not automatically link any additional input libraries (esp. the "god import" lib shipped with windows-rs).
 This allows you to link `unicows.lib` before any other libraries, but means that you have to specify all required libraries via `link-args` yourself.
 
 Check out the fork and different branches of the `windows-rs` repo here: https://github.com/rust9x/windows-rs/branches
