@@ -35,6 +35,10 @@ sensapi
 
 See the rust9x sample project for a possible setup of this.
 
+### Floating point intrinsics
+
+FP intrinsics have to be provided by the linked runtime. MS didn't bother implementing a lot of the C99 ones until 2013, so there's [hacky workarounds to be done](https://github.com/rust9x/rust/issues/36), linking modern parts of the MSVC runtime.
+
 ### Console support
 
 #### Windows NT-based systems
@@ -66,8 +70,6 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 ## Standard library
 
 ### File handling
-
-#### General
 
 For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in [#43](https://github.com/rust9x/rust/issues/43) and might be added at a later time.
 
