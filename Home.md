@@ -4,7 +4,7 @@
 
 ***
 
-Rust9x brings most of the Rust standard library to *all* 32-bit Windows versions
+Rust9x brings most of the Rust standard library to legacy 32-bit Windows versions (9x/ME/NT/2000/XP/Vista). Note that this only includes these systems as _target_, the host system still has the normal Rust system requirements.
 
 [Sample application](https://github.com/rust9x/rust9x-sample)
 
