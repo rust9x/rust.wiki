@@ -4,7 +4,7 @@
 
 ***
 
-Rust9x brings most of the Rust standard library to *all* 32-bit Windows versions. Currently, it is based on **Rust 1.76.0-beta**.
+Rust9x brings most of the Rust standard library to *all* 32-bit Windows versions
 
 [Sample application](https://github.com/rust9x/rust9x-sample)
 
