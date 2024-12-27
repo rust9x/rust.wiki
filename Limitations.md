@@ -71,7 +71,7 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 ### File handling
 
-For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in [#43](https://github.com/rust9x/rust/issues/43) and might be added at a later time.
+For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in [#43](https://github.com/rust9x/rust/issues/43) and has been added in `[rust9x-1.84-beta-v3](https://github.com/rust9x/rust/releases/tag/rust9x-1.84-beta-v3)`.
 
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
   Vista/Server 2008. Systems that don't support this function also don't support symlinks, so a
@@ -82,9 +82,8 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 - `std::fs::hard_link` uses `CreateHardLinkW` and will `Err` on systems before Windows 2000.
 - `std::fs::File::set_permissions` will currently `Err` on systems before Vista/Server 2008.
   - The easy workaround is to use `std::fs::set_permissions` instead.
-- The directory removal implementation falls back to the old simple recursive one if the necessary APIs for the modern one are
-  not available (`NtCreateFile`, `GetFileInformationByHandleEx`, `SetFileInformationByHandle`). The
-  APIs are available on Vista/Server 2008.
+- 9x/ME: The directory removal implementation falls back to the old simple recursive one since the necessary APIs for the modern one are
+  not available.
   - **This might cause security issues**, see https://github.com/rust-lang/rust/pull/93112
 - `OpenOptions`:
   - 9x/ME only supports a limited number of access rights. This means that we can't use the special
