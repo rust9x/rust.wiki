@@ -71,7 +71,7 @@ Even with unicows.dll/lib linked correctly, characters outside of the current co
 
 ### File handling
 
-For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` is tracked in [#43](https://github.com/rust9x/rust/issues/43) and has been added in `[rust9x-1.84-beta-v3](https://github.com/rust9x/rust/releases/tag/rust9x-1.84-beta-v3)`.
+For NT-based systems: Support for functions that need `SetFileInformationByHandle` and `GetFileInformationByHandleEx` has been added since [rust9x-1.84-beta-v3](https://github.com/rust9x/rust/releases/tag/rust9x-1.84-beta-v3).
 
 - `std::fs::canonicalize` uses `GetFinalPathNameByHandleW`, which is only supported starting with
   Vista/Server 2008. Systems that don't support this function also don't support symlinks, so a
