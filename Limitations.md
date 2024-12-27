@@ -1,3 +1,5 @@
+Rust9x only alters the standard library. Third-party crates that directly interact with the Windows API may need additional changes.
+
 A lot of APIs have limitations on older systems - refer to old MSDN Libraries (e.g. from VS 2005,
 the last one to have full information about 9x/ME compatibility and proper system requirements per
 API) and various old KB articles for more information.
