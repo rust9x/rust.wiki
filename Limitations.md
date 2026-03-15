@@ -97,6 +97,7 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 - 9x/ME does not support `FILE_FLAG_BACKUP_SEMANTICS` and symbolic links, so `stat`/`fs::metatada`,
   `try_exists`, and `remove_dir_all` have various fallback implementations, working around the
   limitation of not being able to open folders as files.
+- `Dir::open`, `Dir::open_file` ([nightly](https://github.com/rust-lang/rust/issues/120426)): These will fail on 9x/ME, as those systems don't support the necessary `FILE_FLAG_BACKUP_SEMANTICS`.
 
 ### Processes/Environment
 
