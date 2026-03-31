@@ -20,6 +20,8 @@ Most of the fallback/workaround implementations were able to be implemented in a
 
 [How to build and run the compiler](https://rustc-dev-guide.rust-lang.org/building/how-to-build-and-run.html)
 
+NOTE: There currently is a bug with the VS 2026 toolchain. Make sure to use VS 2022 for the time being: [Github Issue](https://github.com/rust-lang/rust/issues/150280#issuecomment-3695099864)
+
 1. Clone this repo and make sure that the `rust9x` branch is checked out.
 2. Copy `bootstrap.rust9x.toml` to `bootstrap.toml`, edit to suit your needs. Or, if you just want to build it, pass `--config bootstrap.rust9x.toml` to the `x.py` calls below
 3. `python x.py build` and grab a coffee.
