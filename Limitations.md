@@ -105,8 +105,7 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
   - Windows 2000 and newer: 1088 indices per process
   - Windows Me/98: 80 indices per process
   - Windows NT and Windows 95: 64 indices per process
-- TLS destructors have been tested successfully on XP+, but currently don't run on 9x/ME. Older NT-based versions have not been tested.
-  - Even after the switch to native TLS this seems to be the case :c
+- TLS destructors do NOT run on 9x/Me. They are tested to be working on NT4 RTM and newer.
 - TLS on Windows 95 RTM: The loader only aligns to 4-byte-boundaries
 - If `CompareStringOrdinal` is not available (before Vista/Server 2008) the impl falls back to old
   env arg behavior
@@ -114,6 +113,7 @@ For NT-based systems: Support for functions that need `SetFileInformationByHandl
 - `FreeEnvironmentStringsW` doesn't exist on NT 3.1, so `env::vars` and `env::vars_os` leak the
   OS-allocated buffers.
 - Added raw attributes to `Command`s are skipped on systems that don't support them.
+- Stack size: NT 3.51 (and likely below) is picky about the stack size (`/STACK` linker flag). 1 MiB is too big and will be silently ignored, instead falling back down to some default.
 
 ### Networking
 
